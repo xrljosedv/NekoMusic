@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>NekoMusic</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="silver-purple">
+    <div id="bg-layer"></div>
+    <div id="bg-overlay"></div>
+
+    <div id="splash-screen" class="splash-screen">
+        <div class="splash-ring">
+            <img src="nekomusic_logo.png" alt="NekoMusic" class="splash-logo" />
+        </div>
+        <h1 class="splash-title">Neko<span>Music</span></h1>
+        <p class="splash-sub">Creador: José Elber • @xrljosedv</p>
+    </div>
+
+    <div id="auth-screen" class="auth-screen hidden">
+        <div class="auth-scroll">
+            <div class="auth-brand">
+                <div class="auth-logo-wrap">
+                    <img src="nekomusic_logo.png" alt="NekoMusic" />
+                </div>
+                <h1 class="brand-heading">Neko<span>Music</span></h1>
+                <p class="brand-tagline">Álbumes completos • Segundo plano • Letras en vivo</p>
+            </div>
+
+            <div class="glass-card auth-card">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-auth-tab="login">Iniciar Sesión</button>
+                    <button class="auth-tab" data-auth-tab="register">Crear Cuenta</button>
+                </div>
+
+                <form id="login-form" class="auth-form">
+                    <div class="input-group">
+                        <label>Correo electrónico</label>
+                        <input id="login-email" type="email" placeholder="tu@correo.com" required />
+                    </div>
+                    <div class="input-group">
+                        <label>Contraseña</label>
+                        <input id="login-pass" type="password" placeholder="••••••••" required />
+                    </div>
+                    <p id="login-error" class="form-error hidden"></p>
+                    <button type="submit" class="glass-btn primary-btn full-btn">Entrar a NekoMusic</button>
+                </form>
+
+                <form id="register-form" class="auth-form hidden">
+                    <div class="input-group">
+                        <label>Nombre o Apodo</label>
+                        <input id="reg-name" type="text" placeholder="Ej. José Elber" required />
+                    </div>
+                    <div class="input-group">
+                        <label>Correo electrónico</label>
+                        <input id="reg-email" type="email" placeholder="tu@correo.com" required />
+                    </div>
+                    <div class="input-group">
+                        <label>Contraseña</label>
+                        <input id="reg-pass" type="password" placeholder="Mínimo 4 caracteres" required />
+                    </div>
+                    <p id="reg-error" class="form-error hidden"></p>
+                    <button type="submit" class="glass-btn primary-btn full-btn">Crear Cuenta Gratis</button>
+                </form>
+
+                <div class="auth-divider"><span>o continúa con</span></div>
+
+                <div class="social-auth-row">
+                    <button id="btn-open-github" type="button" class="glass-btn social-btn">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 0.3a12 12 0 0 0-3.8 23.4c0.6 0.1 0.8-0.3 0.8-0.6v-2.2c-3.3 0.7-4-1.6-4-1.6-0.5-1.4-1.3-1.8-1.3-1.8-1.1-0.7 0.1-0.7 0.1-0.7 1.2 0.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 0.1-0.8 0.4-1.3 0.8-1.6-2.7-0.3-5.5-1.3-5.5-5.9 0-1.3 0.5-2.4 1.2-3.2-0.1-0.3-0.5-1.5 0.1-3.2 0 0 1-0.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2 0.7 1.7 0.2 2.9 0.1 3.2 0.8 0.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9 0.4 0.4 0.8 1.1 0.8 2.2v3.3c0 0.3 0.2 0.7 0.8 0.6A12 12 0 0 0 12 0.3z"/></svg>
+                        <span>GitHub</span>
+                    </button>
+                    <button id="btn-quick-guest" type="button" class="glass-btn social-btn">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+                        <span>Acceso Rápido</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="creator-footer">
+                Creado por <strong>José Elber</strong> • <span>@xrljosedv</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="github-modal" class="modal-backdrop hidden">
+        <div class="glass-card modal-box">
+            <div class="modal-header">
+                <h3>Conectar con GitHub</h3>
+                <button class="icon-btn" id="close-github-modal">✕</button>
+            </div>
+            <p class="modal-desc">Ingresa tu usuario de GitHub para importar tu foto de perfil y sesión en NekoMusic.</p>
+            <div class="input-group">
+                <label>Usuario de GitHub</label>
+                <input id="github-username-input" type="text" placeholder="Ej. xrljosedv" />
+            </div>
+            <p id="github-error" class="form-error hidden"></p>
+            <button id="btn-submit-github" class="glass-btn primary-btn full-btn">Iniciar sesión con GitHub</button>
+        </div>
+    </div>
+
+    <div id="app-shell" class="app-shell hidden">
+        <main id="main-content" class="main-content">
+            <section id="view-home" class="view active">
+                <header class="top-bar">
+                    <button id="home-avatar-btn" class="avatar-pill glass-btn">
+                        <img id="top-avatar-img" src="nekomusic_logo.png" alt="Perfil" />
+                    </button>
+                    <div class="chip-strip" id="home-chips">
+                        <button class="chip glass-btn active" data-filter="all">Todas</button>
+                        <button class="chip glass-btn" data-filter="albums">Álbumes</button>
+                        <button class="chip glass-btn" data-filter="trending">Tendencias</button>
+                        <button class="chip glass-btn" data-filter="rock">Rock</button>
+                        <button class="chip glass-btn" data-filter="latin">Latino</button>
+                        <button class="chip glass-btn" data-filter="phonk">Phonk</button>
+                    </div>
+                </header>
+
+                <div class="quick-grid" id="quick-grid"></div>
+
+                <div class="glass-card showcase-card">
+                    <div class="showcase-left">
+                        <span class="badge-pill">NEKOMUSIC v2.0 PRO</span>
+                        <h2>Álbumes, Letras y Segundo Plano</h2>
+                        <p>Escucha música aunque salgas de la app o apagues la pantalla. Sin anuncios y con ecualizador Pro.</p>
+                        <div class="showcase-actions">
+                            <button id="btn-play-showcase" class="glass-btn primary-btn">Escuchar ahora</button>
+                            <button id="btn-go-themes" class="glass-btn">Cambiar fondo</button>
+                        </div>
+                    </div>
+                    <img src="nekomusic_logo.png" alt="NekoMusic" class="showcase-logo" />
+                </div>
+
+                <div id="home-sections"></div>
+            </section>
+
+            <section id="view-search" class="view">
+                <div class="search-header">
+                    <h1 class="page-title">Buscar</h1>
+                    <div class="search-box glass-card">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+                        <input id="search-input" type="search" placeholder="Canciones, álbumes, artistas..." autocomplete="off" />
+                        <button id="search-clear" class="icon-btn hidden">✕</button>
+                    </div>
+                    <div class="chip-strip search-filter-bar" id="search-filter-bar">
+                        <button class="chip glass-btn active" data-sfilter="all">Todo</button>
+                        <button class="chip glass-btn" data-sfilter="tracks">Canciones</button>
+                        <button class="chip glass-btn" data-sfilter="albums">Álbumes</button>
+                        <button class="chip glass-btn" data-sfilter="artists">Artistas</button>
+                    </div>
+                    <div class="chip-strip search-tags" id="search-tags">
+                        <button class="chip glass-btn" data-q="Pablo Alboran">Pablo Alborán</button>
+                        <button class="chip glass-btn" data-q="Kevin Kaarl">Kevin Kaarl</button>
+                        <button class="chip glass-btn" data-q="Enanitos Verdes">Enanitos Verdes</button>
+                        <button class="chip glass-btn" data-q="Rock en español">Rock Español</button>
+                        <button class="chip glass-btn" data-q="Phonk">Phonk</button>
+                        <button class="chip glass-btn" data-q="Sebastian Yatra">Pop Latino</button>
+                        <button class="chip glass-btn" data-q="Bad Bunny">Urbano</button>
+                    </div>
+                </div>
+                <div id="search-status" class="status-msg"></div>
+                <div id="search-results"></div>
+            </section>
+
+            <section id="view-album" class="view">
+                <div class="detail-top-nav">
+                    <button id="album-back-btn" class="glass-btn icon-round">←</button>
+                    <span class="detail-nav-title">Álbum</span>
+                    <button id="album-save-btn" class="glass-btn icon-round">♡</button>
+                </div>
+                <div id="album-detail-content"></div>
+            </section>
+
+            <section id="view-artist" class="view">
+                <div class="detail-top-nav">
+                    <button id="artist-back-btn" class="glass-btn icon-round">←</button>
+                    <span class="detail-nav-title">Artista</span>
+                    <span style="width:44px"></span>
+                </div>
+                <div id="artist-detail-content"></div>
+            </section>
+
+            <section id="view-library" class="view">
+                <div class="section-head-row">
+                    <h1 class="page-title">Tu Biblioteca</h1>
+                    <button id="btn-new-playlist" class="glass-btn primary-btn small-btn">+ Crear</button>
+                </div>
+                <div class="chip-strip library-tabs">
+                    <button class="chip glass-btn active" data-lib-tab="favorites">Me gusta</button>
+                    <button class="chip glass-btn" data-lib-tab="albums">Álbumes</button>
+                    <button class="chip glass-btn" data-lib-tab="playlists">Playlists</button>
+                    <button class="chip glass-btn" data-lib-tab="history">Recientes</button>
+                </div>
+                <div id="library-container"></div>
+            </section>
+
+            <section id="view-themes" class="view">
+                <h1 class="page-title">Temas y Fondo</h1>
+                <p class="page-subtitle">Personaliza la fusión plateada-morada, transparencia y tu imagen de fondo.</p>
+
+                <div class="glass-card theme-panel">
+                    <h3>Imagen de Fondo</h3>
+                    <div class="bg-preview-row">
+                        <div id="bg-mini-preview" class="bg-mini-preview"></div>
+                        <div class="bg-btn-col">
+                            <button id="btn-pick-bg" class="glass-btn primary-btn full-btn">Elegir foto de galería</button>
+                            <button id="btn-reset-bg" class="glass-btn full-btn">Restaurar fondo original</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card theme-panel">
+                    <h3>Estilos y Bordes Brillosos</h3>
+                    <div class="theme-grid" id="theme-grid"></div>
+                </div>
+
+                <div class="glass-card theme-panel">
+                    <h3>Efecto Cristal Transparente</h3>
+                    <div class="slider-row">
+                        <div class="slider-label"><span>Transparencia botones</span><span id="val-glass">42%</span></div>
+                        <input id="range-glass" type="range" min="15" max="80" value="42" />
+                    </div>
+                    <div class="slider-row">
+                        <div class="slider-label"><span>Desenfoque cristal</span><span id="val-blur">14px</span></div>
+                        <input id="range-blur" type="range" min="0" max="26" value="14" />
+                    </div>
+                    <div class="slider-row">
+                        <div class="slider-label"><span>Oscuridad del fondo</span><span id="val-dim">38%</span></div>
+                        <input id="range-dim" type="range" min="10" max="75" value="38" />
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-profile" class="view">
+                <h1 class="page-title">Perfil y Cuenta</h1>
+                <div class="glass-card profile-card">
+                    <div class="profile-top">
+                        <img id="profile-avatar" src="nekomusic_logo.png" alt="Avatar" class="profile-avatar" />
+                        <div class="profile-meta">
+                            <h2 id="profile-name">Usuario</h2>
+                            <p id="profile-email">correo@nekomusic.app</p>
+                            <span id="profile-badge" class="badge-pill">CUENTA ACTIVA</span>
+                        </div>
+                    </div>
+                    <p id="profile-bio" class="profile-bio"></p>
+                    <div class="stats-grid">
+                        <div class="stat-box glass-btn"><strong id="stat-favs">0</strong><span>Favoritos</span></div>
+                        <div class="stat-box glass-btn"><strong id="stat-albums">0</strong><span>Álbumes</span></div>
+                        <div class="stat-box glass-btn"><strong id="stat-pl">0</strong><span>Playlists</span></div>
+                    </div>
+                </div>
+
+                <div class="glass-card creator-card">
+                    <div class="creator-row">
+                        <img src="nekomusic_logo.png" alt="NekoMusic" class="creator-icon" />
+                        <div>
+                            <span class="badge-pill">CREADOR OFICIAL</span>
+                            <h3>José Elber</h3>
+                            <p>@xrljosedv • NekoMusic v2.0.0</p>
+                        </div>
+                    </div>
+                    <button id="btn-creator-github" class="glass-btn full-btn">Ver GitHub de @xrljosedv</button>
+                </div>
+
+                <div class="glass-card theme-panel">
+                    <h3>Servidor de Audio Opcional</h3>
+                    <p class="modal-desc">Opcional: pega una URL de endpoint de audio propio si deseas prioridad personalizada.</p>
+                    <div class="input-group">
+                        <input id="custom-api-input" type="url" placeholder="https://tu-servidor.com/audio" />
+                    </div>
+                    <button id="btn-save-api" class="glass-btn full-btn">Guardar servidor</button>
+                </div>
+
+                <button id="btn-logout" class="glass-btn danger-btn full-btn">Cerrar Sesión</button>
+            </section>
+        </main>
+
+        <div id="mini-player" class="mini-player glass-card hidden">
+            <div class="mini-main" id="mini-open-full">
+                <img id="mini-cover" src="nekomusic_logo.png" alt="Portada" class="mini-cover" />
+                <div class="mini-info">
+                    <div id="mini-title" class="mini-title">Selecciona una canción</div>
+                    <div id="mini-artist" class="mini-artist">NekoMusic</div>
+                </div>
+            </div>
+            <div class="mini-controls">
+                <button id="mini-fav" class="icon-btn" aria-label="Favorito">♡</button>
+                <button id="mini-play" class="icon-btn play-pill" aria-label="Reproducir">▶</button>
+            </div>
+            <div class="mini-progress-track"><div id="mini-progress-fill" class="mini-progress-fill"></div></div>
+        </div>
+
+        <nav class="bottom-nav glass-card">
+            <button class="nav-item active" data-tab="home">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+                <span>Inicio</span>
+            </button>
+            <button class="nav-item" data-tab="search">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+                <span>Buscar</span>
+            </button>
+            <button class="nav-item" data-tab="library">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M9 19V5M14 19l6-14"/></svg>
+                <span>Biblioteca</span>
+            </button>
+            <button class="nav-item" data-tab="themes">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.2" fill="currentColor"/><circle cx="15" cy="10" r="1.2" fill="currentColor"/><circle cx="12" cy="15" r="1.2" fill="currentColor"/></svg>
+                <span>Temas</span>
+            </button>
+            <button class="nav-item" data-tab="profile">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+                <span>Perfil</span>
+            </button>
+        </nav>
+    </div>
+
+    <div id="full-player" class="full-player hidden">
+        <div class="fp-header">
+            <button id="fp-close" class="glass-btn icon-round">⌄</button>
+            <div class="fp-header-center" id="fp-open-album-link">
+                <span class="fp-playing-label">REPRODUCIENDO EN SEGUNDO PLANO</span>
+                <span id="fp-album-top" class="fp-album-top">Catálogo Hi-Fi</span>
+            </div>
+            <button id="fp-info-btn" class="glass-btn icon-round">i</button>
+        </div>
+
+        <div class="fp-body">
+            <div id="fp-art-view" class="fp-art-view">
+                <div class="fp-cover-frame">
+                    <img id="fp-cover" src="nekomusic_logo.png" alt="Cover" />
+                </div>
+            </div>
+
+            <div id="fp-lyrics-view" class="fp-lyrics-view glass-card hidden">
+                <div class="lyrics-head">
+                    <span>Letras en Vivo</span>
+                    <button id="btn-close-lyrics" class="icon-btn">✕</button>
+                </div>
+                <div id="lyrics-content" class="lyrics-content">Buscando letras...</div>
+            </div>
+
+            <div class="fp-meta-row">
+                <div class="fp-titles">
+                    <h2 id="fp-title">Sin reproducción</h2>
+                    <p id="fp-artist" class="clickable-text">NekoMusic</p>
+                </div>
+                <button id="fp-fav-btn" class="glass-btn icon-round">♡</button>
+            </div>
+
+            <div class="fp-badges">
+                <span id="fp-quality" class="badge-pill">Hi-Fi Audio</span>
+                <span id="fp-genre" class="badge-pill">Música</span>
+                <span id="fp-year" class="badge-pill">2026</span>
+                <span id="fp-sleep-badge" class="badge-pill hidden">⏱ 0m</span>
+            </div>
+
+            <div class="fp-seek-wrap">
+                <input id="fp-seek" type="range" min="0" max="1000" value="0" />
+                <div class="fp-times">
+                    <span id="fp-cur-time">0:00</span>
+                    <span id="fp-tot-time">0:00</span>
+                </div>
+            </div>
+
+            <div class="fp-controls">
+                <button id="fp-shuffle" class="glass-btn icon-round">⇄</button>
+                <button id="fp-prev" class="glass-btn icon-round">⏮</button>
+                <button id="fp-play" class="glass-btn fp-play-main">▶</button>
+                <button id="fp-next" class="glass-btn icon-round">⏭</button>
+                <button id="fp-repeat" class="glass-btn icon-round">↻</button>
+            </div>
+
+            <div class="fp-actions-bar">
+                <button id="btn-toggle-lyrics" class="glass-btn small-btn">Letras</button>
+                <button id="btn-audio-pro" class="glass-btn small-btn">Audio Pro</button>
+                <button id="btn-open-queue" class="glass-btn small-btn">Cola</button>
+                <button id="btn-add-to-playlist" class="glass-btn small-btn">+ Lista</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="audio-pro-modal" class="modal-backdrop hidden">
+        <div class="glass-card modal-box">
+            <div class="modal-header">
+                <h3>Audio Pro & Temporizador</h3>
+                <button class="icon-btn" id="close-audio-pro">✕</button>
+            </div>
+            <p class="modal-desc">Ecualizador de hardware en tiempo real</p>
+            <div class="chip-grid" id="eq-grid">
+                <button class="glass-btn small-btn" data-eq="normal">Normal</button>
+                <button class="glass-btn small-btn" data-eq="bass">Bass Boost</button>
+                <button class="glass-btn small-btn" data-eq="pop">Pop HD</button>
+                <button class="glass-btn small-btn" data-eq="rock">Rock</button>
+                <button class="glass-btn small-btn" data-eq="vocal">Vocal</button>
+                <button class="glass-btn small-btn" data-eq="night">Noche</button>
+            </div>
+            <p class="modal-desc" style="margin-top:6px">Velocidad de reproducción</p>
+            <div class="chip-grid" id="speed-grid">
+                <button class="glass-btn small-btn" data-speed="0.85">0.85x</button>
+                <button class="glass-btn small-btn" data-speed="1">1.0x</button>
+                <button class="glass-btn small-btn" data-speed="1.15">1.15x</button>
+                <button class="glass-btn small-btn" data-speed="1.25">1.25x</button>
+            </div>
+            <p class="modal-desc" style="margin-top:6px">Temporizador de sueño</p>
+            <div class="chip-grid" id="sleep-grid">
+                <button class="glass-btn small-btn" data-sleep="0">Off</button>
+                <button class="glass-btn small-btn" data-sleep="15">15 min</button>
+                <button class="glass-btn small-btn" data-sleep="30">30 min</button>
+                <button class="glass-btn small-btn" data-sleep="45">45 min</button>
+                <button class="glass-btn small-btn" data-sleep="60">60 min</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="info-modal" class="modal-backdrop hidden">
+        <div class="glass-card modal-box">
+            <div class="modal-header">
+                <h3>Información de la Canción</h3>
+                <button class="icon-btn" id="close-info-modal">✕</button>
+            </div>
+            <div id="info-modal-body" class="info-modal-body"></div>
+        </div>
+    </div>
+
+    <div id="playlist-modal" class="modal-backdrop hidden">
+        <div class="glass-card modal-box">
+            <div class="modal-header">
+                <h3 id="playlist-modal-title">Playlists</h3>
+                <button class="icon-btn" id="close-playlist-modal">✕</button>
+            </div>
+            <div id="playlist-modal-body"></div>
+        </div>
+    </div>
+
+    <div id="queue-modal" class="modal-backdrop hidden">
+        <div class="glass-card modal-box queue-box">
+            <div class="modal-header">
+                <h3>Cola de Reproducción</h3>
+                <button class="icon-btn" id="close-queue-modal">✕</button>
+            </div>
+            <div id="queue-list" class="track-list"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
